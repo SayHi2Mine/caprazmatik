@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çaprazmatik - Hepsi Bir Arada</title>
+    <!-- Tailwind CSS'i projeye dahil ediyoruz -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts'tan Inter yazı tipini dahil ediyoruz -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Temel stil ayarları */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Koyu gri arka plan */
+        }
+        /* Özel toggle switch stilleri */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #4f46e5;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4f46e5;
+        }
+        /* Gizli elementler için geçiş efekti */
+        .hidden-row {
+            opacity: 0;
+            transform: translateY(-10px);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        .visible-row {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 500px; /* Geniş bir değer */
+        }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-3xl mx-auto">
+        <!-- Başlık -->
+        <h1 class="text-4xl font-bold text-center mb-10">Çaprazmatik</h1>
+
+        <!-- Ana Hesaplama Alanı -->
+        <main class="bg-gray-800/50 backdrop-blur-sm p-8 rounded-2xl shadow-lg space-y-6">
+            
+            <!-- 1. Bahis -->
+            <div>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-lg font-semibold text-indigo-400">1. Bahis</h3>
+                    <div class="flex items-center">
+                        <label for="dnb1-aktif" class="text-sm mr-2 text-gray-400">Beraberlikte İade</label>
+                        <input type="checkbox" id="dnb1-aktif" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-indigo-600 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-end">
+                    <div>
+                        <label for="oran1" class="block text-sm font-medium text-gray-400 mb-2">Oran</label>
+                        <input type="number" id="oran1" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="3.00">
+                    </div>
+                    <div>
+                        <label for="miktar1" class="block text-sm font-medium text-gray-400 mb-2">Miktar</label>
+                        <div class="relative"><input type="number" id="miktar1" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="100"><span class="absolute inset-y-0 right-4 flex items-center text-gray-500">₺</span></div>
+                    </div>
+                    <div class="flex items-center justify-between bg-gray-900 border border-gray-700 rounded-lg px-4 py-3">
+                        <label for="bonus1" class="text-sm font-medium text-gray-400">Kayıp Bonusu</label>
+                        <div class="flex items-center gap-4"><input type="number" id="bonus1" value="20" class="w-20 bg-gray-700 text-white rounded-md p-1 text-center focus:ring-2 focus:ring-indigo-500 outline-none"><div class="relative inline-block w-10 mr-2 align-middle select-none"><input type="checkbox" id="bonus1-aktif" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/><label for="bonus1-aktif" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-600 cursor-pointer"></label></div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700"></div>
+
+            <!-- 2. Bahis -->
+            <div>
+                <div class="flex justify-between items-center mb-3">
+                    <h3 id="bahis2-label" class="text-lg font-semibold text-indigo-400">2. Bahis</h3>
+                </div>
+                <div id="bahis2-alan" class="space-y-4 visible-row">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+                        <div>
+                            <label for="oran2" class="block text-sm font-medium text-gray-400 mb-2">Oran</label>
+                            <input type="number" id="oran2" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="1.80">
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-900 border border-gray-700 rounded-lg px-4 py-3">
+                            <label for="bonus2" class="text-sm font-medium text-gray-400">Kayıp Bonusu</label>
+                            <div class="flex items-center gap-4"><input type="number" id="bonus2" value="20" class="w-20 bg-gray-700 text-white rounded-md p-1 text-center focus:ring-2 focus:ring-indigo-500 outline-none"><div class="relative inline-block w-10 mr-2 align-middle select-none"><input type="checkbox" id="bonus2-aktif" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/><label for="bonus2-aktif" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-600 cursor-pointer"></label></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bahis -->
+            <div>
+                 <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="bahis3-aktif" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-indigo-600 focus:ring-indigo-500">
+                        <label for="bahis3-aktif" id="bahis3-label" class="ml-3 text-lg font-semibold text-indigo-400 cursor-pointer">3. Bahis</label>
+                    </div>
+                    <div class="flex items-center">
+                        <label for="dnb2-aktif" class="text-sm mr-2 text-gray-400">Beraberlikte İade</label>
+                        <input type="checkbox" id="dnb2-aktif" class="h-5 w-5 rounded bg-gray-700 border-gray-600 text-indigo-600 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div id="bahis3-alan" class="space-y-4 hidden-row">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
+                        <div>
+                            <label for="oran3" class="block text-sm font-medium text-gray-400 mb-2">Oran</label>
+                            <input type="number" id="oran3" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition" placeholder="2.50">
+                        </div>
+                        <div class="flex items-center justify-between bg-gray-900 border border-gray-700 rounded-lg px-4 py-3">
+                            <label for="bonus3" class="text-sm font-medium text-gray-400">Kayıp Bonusu</label>
+                            <div class="flex items-center gap-4"><input type="number" id="bonus3" value="20" class="w-20 bg-gray-700 text-white rounded-md p-1 text-center focus:ring-2 focus:ring-indigo-500 outline-none"><div class="relative inline-block w-10 mr-2 align-middle select-none"><input type="checkbox" id="bonus3-aktif" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/><label for="bonus3-aktif" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-600 cursor-pointer"></label></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hesapla Butonu ve Sonuç Alanı -->
+            <div class="pt-4">
+                <button id="hesapla-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-4 rounded-lg transition-colors duration-300 shadow-lg shadow-indigo-600/30">Hesapla</button>
+                <div id="sonuc-alani" class="mt-6 space-y-3 bg-gray-900 p-6 rounded-lg hidden">
+                    <div id="hata-mesaji" class="hidden text-center text-red-400"></div>
+                    <div id="basari-sonuclari">
+                        <!-- Miktarlar -->
+                        <div id="sonuc-miktar2-alan" class="flex justify-between items-center text-md"><span id="sonuc-miktar2-label" class="text-gray-400">2. Bahise Oynanacak Miktar:</span><span id="sonuc-miktar2" class="font-bold text-lg">0.00 ₺</span></div>
+                        <div id="sonuc-miktar3-alan" class="hidden flex justify-between items-center text-md mt-2"><span class="text-gray-400">3. Bahise Oynanacak Miktar:</span><span id="sonuc-miktar3" class="font-bold text-lg">0.00 ₺</span></div>
+                        <div class="border-t border-gray-700 my-3"></div>
+                        <!-- Senaryolar -->
+                        <div id="senaryo-alani"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bahis3Aktif = document.getElementById('bahis3-aktif');
+            const bahis3Alan = document.getElementById('bahis3-alan');
+            const dnb1Aktif = document.getElementById('dnb1-aktif');
+            const dnb2Aktif = document.getElementById('dnb2-aktif');
+            const bahis2Label = document.getElementById('bahis2-label');
+            const sonucMiktar2Label = document.getElementById('sonuc-miktar2-label');
+
+            function updateDnbModeUI() {
+                const isDnb = dnb1Aktif.checked || dnb2Aktif.checked;
+                
+                bahis2Label.textContent = isDnb ? '2. Bahis (Beraberlik)' : '2. Bahis';
+                sonucMiktar2Label.textContent = isDnb ? '2. Bahise (Beraberlik) Oynanacak Miktar:' : '2. Bahise Oynanacak Miktar:';
+
+                if (isDnb) {
+                    bahis3Aktif.checked = true;
+                    bahis3Aktif.disabled = true;
+                } else {
+                    bahis3Aktif.disabled = false;
+                }
+                
+                bahis3Alan.classList.toggle('hidden-row', !bahis3Aktif.checked);
+                bahis3Alan.classList.toggle('visible-row', bahis3Aktif.checked);
+            }
+
+            dnb1Aktif.addEventListener('change', updateDnbModeUI);
+            dnb2Aktif.addEventListener('change', updateDnbModeUI);
+            bahis3Aktif.addEventListener('change', () => {
+                if (!dnb1Aktif.checked && !dnb2Aktif.checked) {
+                    bahis3Alan.classList.toggle('hidden-row', !bahis3Aktif.checked);
+                    bahis3Alan.classList.toggle('visible-row', bahis3Aktif.checked);
+                }
+            });
+
+            const hesaplaBtn = document.getElementById('hesapla-btn');
+            hesaplaBtn.addEventListener('click', calculate);
+
+            function calculate() {
+                const sonucAlani = document.getElementById('sonuc-alani');
+                const hataMesaji = document.getElementById('hata-mesaji');
+                const basariSonuclari = document.getElementById('basari-sonuclari');
+                
+                const gosterHata = (mesaj) => {
+                    hataMesaji.textContent = mesaj;
+                    hataMesaji.classList.remove('hidden');
+                    basariSonuclari.classList.add('hidden');
+                    sonucAlani.classList.remove('hidden');
+                };
+                
+                hataMesaji.classList.add('hidden');
+                basariSonuclari.classList.remove('hidden');
+
+                try {
+                    const inputs = getInputs();
+                    const validationError = validateInputs(inputs);
+                    if (validationError) {
+                        gosterHata(validationError);
+                        return;
+                    }
+
+                    const results = performCalculations(inputs);
+                    if (results.error) {
+                        gosterHata(results.error);
+                        return;
+                    }
+
+                    displayResults(results);
+
+                } catch (error) {
+                    gosterHata("Beklenmedik bir hata oluştu. Lütfen girdileri kontrol edin.");
+                    console.error("Calculation Error:", error);
+                }
+            }
+
+            function getInputs() {
+                const getNumericValue = (id) => parseFloat(document.getElementById(id).value);
+                
+                return {
+                    oran1: getNumericValue('oran1'),
+                    miktar1: getNumericValue('miktar1'),
+                    bonus1: document.getElementById('bonus1-aktif').checked ? getNumericValue('bonus1') / 100 : 0,
+                    dnb1: document.getElementById('dnb1-aktif').checked,
+                    
+                    oran2: getNumericValue('oran2'),
+                    bonus2: document.getElementById('bonus2-aktif').checked ? getNumericValue('bonus2') / 100 : 0,
+                    
+                    isBahis3Aktif: document.getElementById('bahis3-aktif').checked,
+                    oran3: getNumericValue('oran3'),
+                    bonus3: document.getElementById('bonus3-aktif').checked ? getNumericValue('bonus3') / 100 : 0,
+                    dnb2: document.getElementById('dnb2-aktif').checked,
+                };
+            }
+
+            function validateInputs(inputs) {
+                if (isNaN(inputs.oran1) || isNaN(inputs.miktar1) || inputs.oran1 <= 0 || inputs.miktar1 <= 0) return "Lütfen 1. Bahis için geçerli oran ve miktar girin.";
+                if (isNaN(inputs.oran2) || inputs.oran2 <= 0) return "Lütfen 2. Bahis için geçerli bir oran girin.";
+                if (inputs.isBahis3Aktif && (isNaN(inputs.oran3) || inputs.oran3 <= 0)) return "Lütfen 3. Bahis için geçerli bir oran girin.";
+                if ((inputs.dnb1 || inputs.dnb2) && !inputs.isBahis3Aktif) return "Beraberlikte İade için 3. Bahis aktif olmalıdır.";
+                return null;
+            }
+
+            function performCalculations(inputs) {
+                let { oran1, miktar1, bonus1, dnb1, oran2, bonus2, oran3, bonus3, dnb2, isBahis3Aktif } = inputs;
+
+                let miktar2 = 0, miktar3 = 0;
+
+                if (dnb1 && dnb2) {
+                    miktar3 = (oran1 * miktar1) / oran3;
+                    if (oran2 <= 0) return { error: "Beraberlik oranı pozitif olmalıdır." };
+                    miktar2 = (oran1 * miktar1 - miktar1 - miktar3) / oran2;
+                } else if (dnb1 || dnb2) {
+                     if (dnb1) {
+                        const payda3_dnb = oran3 - bonus3;
+                        if (payda3_dnb <= 0) return { error: "3. Oran, kendi kayıp bonusundan büyük olmalıdır." };
+                        miktar3 = miktar1 * (oran1 - bonus1) / payda3_dnb;
+
+                        if (oran2 <= 0) return { error: "Beraberlik oranı pozitif olmalıdır." };
+                        miktar2 = (oran1 * miktar1 - miktar1) / oran2;
+                    } else { // DNB 2 (yani 3. bahis)
+                        const payda1_dnb = oran1 - bonus1;
+                        if (payda1_dnb <= 0) return { error: "1. Oran, kendi kayıp bonusundan büyük olmalıdır." };
+                        const tempMiktar3 = miktar1 * payda1_dnb / (oran3 - bonus3);
+                        
+                        if (oran2 <= 0) return { error: "Beraberlik oranı pozitif olmalıdır." };
+                        miktar2 = (oran3 * tempMiktar3 - tempMiktar3) / oran2;
+                        miktar3 = tempMiktar3;
+                    }
+                } else {
+                    const pay = miktar1 * (oran1 - bonus1);
+                    const payda2 = oran2 - bonus2;
+                    if (payda2 <= 0) return { error: "2. Oran, kendi kayıp bonusundan büyük olmalıdır." };
+                    miktar2 = pay / payda2;
+
+                    if (isBahis3Aktif) {
+                        const payda3 = oran3 - bonus3;
+                        if (payda3 <= 0) return { error: "3. Oran, kendi kayıp bonusundan büyük olmalıdır." };
+                        miktar3 = pay / payda3;
+                    }
+                }
+
+                const toplamYatirilan = miktar1 + miktar2 + miktar3;
+                const kar1 = (oran1 * miktar1) + (bonus2 * miktar2) + (bonus3 * miktar3) - toplamYatirilan;
+                
+                if (!isFinite(kar1) || miktar2 < 0 || miktar3 < 0) {
+                    return { error: "Hesaplama hatası veya negatif miktar. Lütfen oranları ve bonusları kontrol edin." };
+                }
+
+                return { miktar1, miktar2, miktar3, kar1, isBahis3Aktif };
+            }
+
+            function displayResults(results) {
+                const { miktar1, miktar2, miktar3, kar1, isBahis3Aktif } = results;
+
+                const sonucMiktar2El = document.getElementById('sonuc-miktar2');
+                const sonucMiktar3El = document.getElementById('sonuc-miktar3');
+                const sonucMiktar3Alan = document.getElementById('sonuc-miktar3-alan');
+                const senaryoAlani = document.getElementById('senaryo-alani');
+
+                sonucMiktar2El.textContent = `${miktar2.toFixed(2)} ₺`;
+                sonucMiktar3Alan.classList.toggle('hidden', !isBahis3Aktif);
+                if (isBahis3Aktif) {
+                    sonucMiktar3El.textContent = `${miktar3.toFixed(2)} ₺`;
+                }
+
+                senaryoAlani.innerHTML = ''; 
+                
+                const toplamYatirilan = miktar1 + miktar2 + miktar3;
+                const isZarar = kar1 < -0.001;
+                const karLabel = isZarar ? 'Net Zarar:' : 'Net Kâr:';
+                const yuzdeLabel = isZarar ? 'Zarar Yüzdesi:' : 'Kâr Yüzdesi:';
+                const colorClass = isZarar ? 'text-red-400' : 'text-green-400';
+                const yuzde = toplamYatirilan > 0 ? (kar1 / toplamYatirilan) * 100 : 0;
+
+                senaryoAlani.innerHTML = `
+                    <div class="flex justify-between items-center text-md">
+                        <span class="text-gray-400">Toplam Gereken Miktar:</span>
+                        <span class="font-bold ${colorClass}">${toplamYatirilan.toFixed(2)} ₺</span>
+                    </div>
+                    <div class="flex justify-between items-center text-md mt-2">
+                        <span class="text-gray-400">${karLabel}</span>
+                        <span class="font-bold ${colorClass}">${Math.abs(kar1).toFixed(2)} ₺</span>
+                    </div>
+                    <div class="flex justify-between items-center text-md mt-2">
+                        <span class="text-gray-400">${yuzdeLabel}</span>
+                        <span class="font-bold ${colorClass}">% ${Math.abs(yuzde).toFixed(2)}</span>
+                    </div>
+                `;
+                
+                const genelDurumZarar = kar1 < -0.001;
+                [sonucMiktar2El, sonucMiktar3El].forEach(el => {
+                    el.classList.toggle('text-red-400', genelDurumZarar);
+                    el.classList.toggle('text-green-400', !genelDurumZarar);
+                });
+
+                document.getElementById('sonuc-alani').classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+</html>
